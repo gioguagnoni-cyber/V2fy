@@ -5,7 +5,7 @@ export async function DELETE(
   _req: Request,
   { params }: { params: { id: string } }
 ) {
-  const removed = unlinkAccount(decodeURIComponent(params.id));
+  const removed = await unlinkAccount(decodeURIComponent(params.id));
   if (!removed) {
     return NextResponse.json({ error: "Conta não encontrada" }, { status: 404 });
   }

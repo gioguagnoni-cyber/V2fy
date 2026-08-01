@@ -20,13 +20,13 @@ Abra http://localhost:3000.
 - `src/lib/platforms/registry.ts` — registro de plataformas. Para adicionar uma nova rede, basta implementar o conector e registrá-lo aqui; o restante da aplicação não muda.
 - `src/lib/platforms/mockData.ts` — dados simulados determinísticos (MVP). Ao integrar as APIs oficiais (Instagram Graph API, TikTok API, X API, YouTube Data API...), substitua apenas a implementação dos conectores.
 - `src/lib/analysis.ts` — motor de insights: melhores posts, sentimento dos comentários e recomendações estratégicas.
-- `src/lib/store.ts` — armazenamento em memória das contas vinculadas (substituir por banco de dados + OAuth em produção).
+- `src/lib/store.ts` — repositório de contas vinculadas e histórico de métricas: usa Supabase/Postgres quando `SUPABASE_URL`/`SUPABASE_KEY` estão configuradas (veja `.env.example`); sem elas, usa fallback em memória para desenvolvimento local.
+- `supabase/migrations/` — schema do banco (`linked_accounts` e `account_metrics_history`). Aplique via SQL editor do Supabase ou `supabase db push`.
 - `src/app/api/*` — API REST: plataformas disponíveis, vincular/desvincular contas e insights por conta.
 - `src/app/dashboard/*` — dashboard: lista de contas, fluxo de vinculação e página de análise por conta.
 
 ## Próximos passos sugeridos
 
 1. Autenticação de usuários (clientes do SaaS).
-2. Banco de dados (Postgres/Supabase) para contas e histórico de métricas.
-3. OAuth real por plataforma (Meta, TikTok, Google, X) nos conectores.
-4. Coleta agendada de métricas (cron) para séries históricas.
+2. OAuth real por plataforma (Meta, TikTok, Google, X) nos conectores.
+3. Coleta agendada de métricas (cron) para séries históricas.
