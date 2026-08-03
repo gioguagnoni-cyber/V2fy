@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { LinkedAccount, PlatformInfo } from "@/lib/platforms/types";
 
-export default function DashboardPage() {
+export default function RedesPage() {
   const [accounts, setAccounts] = useState<LinkedAccount[] | null>(null);
   const [platforms, setPlatforms] = useState<PlatformInfo[]>([]);
 
@@ -34,26 +34,29 @@ export default function DashboardPage() {
     <div>
       <div className="mb-8 flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Suas redes vinculadas</h1>
+          <h1 className="text-2xl font-bold">Redes conectadas</h1>
           <p className="text-sm text-slate-400">
-            Clique em uma conta para ver a análise estratégica completa.
+            Gerencie as redes sociais vinculadas à sua conta.
           </p>
         </div>
         <Link
-          href="/dashboard/connect"
+          href="/app/redes/conectar"
           className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-500"
         >
-          + Vincular rede
+          + Conectar rede
         </Link>
       </div>
 
       {accounts === null ? (
         <p className="text-slate-400">Carregando...</p>
       ) : accounts.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-700 p-12 text-center text-slate-400">
-          Nenhuma rede vinculada ainda.{" "}
-          <Link href="/dashboard/connect" className="text-violet-400 underline">
-            Vincule sua primeira rede social
+        <div className="rounded-2xl border border-dashed border-slate-700 p-12 text-center text-slate-400">
+          Nenhuma rede conectada ainda.{" "}
+          <Link
+            href="/app/redes/conectar"
+            className="text-violet-400 underline"
+          >
+            Conecte sua primeira rede social
           </Link>{" "}
           para começar a análise.
         </div>
@@ -64,7 +67,7 @@ export default function DashboardPage() {
             return (
               <div
                 key={acc.id}
-                className="rounded-xl border border-slate-800 bg-slate-900/60 p-5"
+                className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5"
               >
                 <div className="mb-3 flex items-center gap-3">
                   <span className="text-2xl">{p?.icon ?? "🌐"}</span>
@@ -74,10 +77,13 @@ export default function DashboardPage() {
                     </p>
                     <p className="text-sm text-slate-400">@{acc.handle}</p>
                   </div>
+                  <span className="ml-auto rounded-full bg-emerald-500/10 px-2 py-1 text-xs font-medium text-emerald-400">
+                    ● Conectada
+                  </span>
                 </div>
                 <div className="flex gap-2">
                   <Link
-                    href={`/dashboard/${encodeURIComponent(acc.id)}`}
+                    href={`/app/analise?conta=${encodeURIComponent(acc.id)}`}
                     className="flex-1 rounded-lg bg-violet-600 px-3 py-2 text-center text-sm font-semibold text-white hover:bg-violet-500"
                   >
                     Ver análise
@@ -86,7 +92,7 @@ export default function DashboardPage() {
                     onClick={() => unlink(acc.id)}
                     className="rounded-lg border border-slate-700 px-3 py-2 text-sm text-slate-300 hover:bg-slate-800"
                   >
-                    Desvincular
+                    Desconectar
                   </button>
                 </div>
               </div>

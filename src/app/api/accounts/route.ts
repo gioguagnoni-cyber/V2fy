@@ -3,7 +3,7 @@ import { isPlatformId } from "@/lib/platforms/registry";
 import { linkAccount, listAccounts } from "@/lib/store";
 
 export async function GET() {
-  return NextResponse.json(listAccounts());
+  return NextResponse.json(await listAccounts());
 }
 
 export async function POST(req: NextRequest) {
@@ -18,6 +18,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Informe o @usuário" }, { status: 400 });
   }
 
-  const account = linkAccount(platform, handle.replace(/^@/, ""));
+  const account = await linkAccount(platform, handle.replace(/^@/, ""));
   return NextResponse.json(account, { status: 201 });
 }

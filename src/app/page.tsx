@@ -35,16 +35,16 @@ export default function Home() {
         </p>
         <div className="mt-10 flex justify-center gap-4">
           <Link
-            href="/dashboard"
+            href="/signup"
             className="rounded-lg bg-violet-600 px-6 py-3 font-semibold text-white transition hover:bg-violet-500"
           >
-            Acessar dashboard
+            Criar minha conta
           </Link>
           <Link
-            href="/dashboard/connect"
+            href="/login"
             className="rounded-lg border border-slate-700 px-6 py-3 font-semibold text-slate-200 transition hover:bg-slate-800"
           >
-            Vincular redes sociais
+            Entrar
           </Link>
         </div>
 

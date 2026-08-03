@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 import { analyzeAccount } from "@/lib/analysis";
 import { getConnector } from "@/lib/platforms/registry";
-import { getAccount } from "@/lib/store";
+import { getAccount, recordMetricsSnapshot } from "@/lib/store";
 
 export async function GET(
   _req: Request,
   { params }: { params: { id: string } }
 ) {
-  const account = getAccount(decodeURIComponent(params.id));
+  const account = await getAccount(decodeURIComponent(params.id));
   if (!account) {
     return NextResponse.json({ error: "Conta não encontrada" }, { status: 404 });
   }
@@ -19,6 +19,8 @@ export async function GET(
     connector.fetchComments(account.handle, 30),
     connector.fetchMetrics(account.handle),
   ]);
+
+  await recordMetricsSnapshot(account.id, metrics);
 
   const insights = analyzeAccount(metrics, posts, comments);
 
